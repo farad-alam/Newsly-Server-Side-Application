@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const dotenv = require("dotenv");
 const userRouter = require('./app/controler/user.controler');
+const publisherRouter = require('./app/controler/publisher.controller');
 dotenv.config()
 
 
@@ -15,7 +16,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/users/", userRouter)
-
+app.use("/api/publishers", publisherRouter);
 // Basic route
 app.get('/', (req, res) => {
     res.send('NewsPaper Server is running');
