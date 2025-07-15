@@ -1,7 +1,8 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const dotenv = require("dotenv")
+const dotenv = require("dotenv");
+const userRouter = require('./app/controler/user.controler');
 dotenv.config()
 
 
@@ -13,7 +14,7 @@ const MONGO_URI = process.env.MONGO_URI
 app.use(cors());
 app.use(express.json());
 
-
+app.use("/api/users/", userRouter)
 
 // Basic route
 app.get('/', (req, res) => {
