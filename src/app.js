@@ -4,6 +4,7 @@ const cors = require('cors');
 const dotenv = require("dotenv");
 const userRouter = require('./app/controler/user.controler');
 const publisherRouter = require('./app/controler/publisher.controller');
+const articleRouter = require('./app/controler/article.controler');
 dotenv.config()
 
 
@@ -17,6 +18,8 @@ app.use(express.json());
 
 app.use("/api/users/", userRouter)
 app.use("/api/publishers", publisherRouter);
+app.use("/api/articles", articleRouter);
+
 // Basic route
 app.get('/', (req, res) => {
     res.send('NewsPaper Server is running');
