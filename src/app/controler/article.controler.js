@@ -76,14 +76,8 @@ articleRouter.post("/", async (req, res) => {
       image,
       publisher,
       description,
-      longDescription,
       tags,
-      isPremium,
-      publishedDate,
-      readTime,
-      viewCount,
       author,
-      status,
     } = req.body;
 
     const newArticle = new Article({
@@ -91,17 +85,13 @@ articleRouter.post("/", async (req, res) => {
       image,
       publisher,
       description,
-      longDescription,
+      // longDescription,
       tags,
-      isPremium,
-      publishedDate,
-      readTime,
-      viewCount,
       author,
-      status,
     });
 
     await newArticle.save();
+    console.log(newArticle);
     sendResponse(res, 201, true, "Article created successfully", newArticle);
   } catch (error) {
     sendResponse(res, 500, false, "Error creating article", error.message);
@@ -138,6 +128,36 @@ articleRouter.put("/:id", async (req, res) => {
   }
 });
 
+// UPDATE viewCOunt of article
+articleRouter.put("/:id", async (req, res) => {
+  try {
+
+    const updatedArticleViewCount = await Article.findByIdAndUpdate(
+      req.params.id,
+      {
+        $inc: { viewCount: 1 },
+      },
+      {
+        new: true,
+      }
+    )
+      .populate("publisher", "name logo")
+      .populate("author", "name email");
+
+    if (!updatedArticleViewCount)
+      return sendResponse(res, 404, false, "Article not found");
+
+    sendResponse(
+      res,
+      200,
+      true,
+      "Article View Count updated successfully",
+      updatedArticleViewCount
+    );
+  } catch (error) {
+    sendResponse(res, 500, false, "Error updating View Count of article", error.message);
+  }
+});
 // DELETE an article
 articleRouter.delete("/:id", async (req, res) => {
   try {

@@ -30,9 +30,11 @@ const articleSchema = new mongoose.Schema(
     },
     publishedDate: {
       type: Date,
+      default : Date.now,
     },
     readTime: {
       type: String,
+      default : 12,
     },
     viewCount: {
       type: Number,

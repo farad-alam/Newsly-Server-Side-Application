@@ -26,7 +26,7 @@ userRouter.get("/", async (req, res) => {
 // GET user by ID
 userRouter.get("/:id", async (req, res) => {
   try {
-    const user = await User.findById(req.params.id);
+    const user = await User.findOne({ fitebaseUserID : req.params.id});
     if (!user) return sendResponse(res, 404, false, "User not found");
     sendResponse(res, 200, true, "User fetched successfully", user);
   } catch (error) {
@@ -36,6 +36,7 @@ userRouter.get("/:id", async (req, res) => {
 
 // CREATE a user
 userRouter.post("/", async (req, res) => {
+    console.log(req.body);
   try {
     const {
       name,
@@ -64,6 +65,7 @@ userRouter.post("/", async (req, res) => {
     });
 
     await newUser.save();
+    console.log(newUser);
     sendResponse(res, 201, true, "User created successfully", newUser);
   } catch (error) {
     sendResponse(res, 500, false, "Error creating user", error.message);
