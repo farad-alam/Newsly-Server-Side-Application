@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const User = require("../models/User");
+const checkPremiumExpiry = require("../middlewares/checkPremiumExpiry");
 
 const userRouter = express.Router();
 
@@ -24,7 +25,7 @@ userRouter.get("/", async (req, res) => {
 });
 
 // GET user by ID
-userRouter.get("/:id", async (req, res) => {
+userRouter.get("/:id", checkPremiumExpiry , async (req, res) => {
   try {
     const user = await User.findOne({ fitebaseUserID : req.params.id});
     if (!user) return sendResponse(res, 404, false, "User not found");
@@ -85,6 +86,23 @@ userRouter.put("/:id", async (req, res) => {
     sendResponse(res, 200, true, "User updated successfully", updatedUser);
   } catch (error) {
     sendResponse(res, 500, false, "Error updating user", error.message);
+  }
+});
+
+// UPDATE  user premium status
+userRouter.put("/premium/:id", async (req, res) => {
+  try {
+    const updates = req.body;
+    // const { premiumStatus, premiumTaken } = req.body;
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, updates, {
+      new: true,
+    });
+
+    if (!updatedUser) return sendResponse(res, 404, false, "User not found");
+
+    sendResponse(res, 200, true, "User Primium status updated successfully", updatedUser);
+  } catch (error) {
+    sendResponse(res, 500, false, "Error updating premium user", error.message);
   }
 });
 

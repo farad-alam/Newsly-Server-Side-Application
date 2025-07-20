@@ -1,5 +1,6 @@
 const express = require("express");
 const Article = require("../models/Article");
+const checkPremiumExpiry = require("../middlewares/checkPremiumExpiry");
 
 const articleRouter = express.Router();
 
@@ -23,12 +24,14 @@ const sendResponse = (res, status, success, message, data = null) => {
 // });
 
 // ✅ GET all articles with optional filters
-articleRouter.get('/', async (req, res) => {
+articleRouter.get("/", async (req, res) => {
   try {
     const { publisher, tag, search } = req.query;
 
     // Build dynamic filter
-    const filter = {};
+    const filter = {
+      status: "approved",
+    };
 
     if (publisher) {
       filter.publisher = publisher;
@@ -39,23 +42,22 @@ articleRouter.get('/', async (req, res) => {
     }
 
     if (search) {
-      filter.title = { $regex: search, $options: 'i' }; // case-insensitive
+      filter.title = { $regex: search, $options: "i" }; // case-insensitive
     }
 
     const articles = await Article.find(filter)
-      .populate('publisher', 'name logo')
-      .populate('author', 'name email photo')
+      .populate("publisher", "name logo")
+      .populate("author", "name email photo")
       .sort({ createdAt: -1 });
 
-    sendResponse(res, 200, true, 'Articles fetched successfully', articles);
+    sendResponse(res, 200, true, "Articles fetched successfully", articles);
   } catch (error) {
-    sendResponse(res, 500, false, 'Error fetching articles', error.message);
+    sendResponse(res, 500, false, "Error fetching articles", error.message);
   }
 });
 
-
 // GET article by ID
-articleRouter.get("/:id", async (req, res) => {
+articleRouter.get("/:id" , async (req, res) => {
   try {
     const article = await Article.findById(req.params.id)
       .populate("publisher", "name logo")
@@ -71,14 +73,7 @@ articleRouter.get("/:id", async (req, res) => {
 // CREATE a new article
 articleRouter.post("/", async (req, res) => {
   try {
-    const {
-      title,
-      image,
-      publisher,
-      description,
-      tags,
-      author,
-    } = req.body;
+    const { title, image, publisher, description, tags, author } = req.body;
 
     const newArticle = new Article({
       title,
@@ -129,9 +124,8 @@ articleRouter.put("/:id", async (req, res) => {
 });
 
 // UPDATE viewCOunt of article
-articleRouter.put("/:id", async (req, res) => {
+articleRouter.put("/viewcount/:id", async (req, res) => {
   try {
-
     const updatedArticleViewCount = await Article.findByIdAndUpdate(
       req.params.id,
       {
@@ -155,9 +149,16 @@ articleRouter.put("/:id", async (req, res) => {
       updatedArticleViewCount
     );
   } catch (error) {
-    sendResponse(res, 500, false, "Error updating View Count of article", error.message);
+    sendResponse(
+      res,
+      500,
+      false,
+      "Error updating View Count of article",
+      error.message
+    );
   }
 });
+
 // DELETE an article
 articleRouter.delete("/:id", async (req, res) => {
   try {
