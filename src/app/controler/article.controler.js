@@ -33,7 +33,7 @@ articleRouter.get("/", async (req, res) => {
       status: "approved",
     };
 
-    if (publisher) {
+    if (publisher && !publisher === "All") {
       filter.publisher = publisher;
     }
 
@@ -69,6 +69,22 @@ articleRouter.get("/:id" , async (req, res) => {
     sendResponse(res, 500, false, "Error fetching article", error.message);
   }
 });
+
+
+// GET article by User ID
+articleRouter.get("/byuser/:id", async (req, res) => {
+  try {
+    const article = await Article.find({ author: req.params.id })
+      .populate("publisher", "name logo")
+      .populate("author", "name email");
+
+    if (!article) return sendResponse(res, 404, false, "Article not found");
+    sendResponse(res, 200, true, "Article fetched successfully", article);
+  } catch (error) {
+    sendResponse(res, 500, false, "Error fetching article", error.message);
+  }
+});
+
 
 // CREATE a new article
 articleRouter.post("/", async (req, res) => {
