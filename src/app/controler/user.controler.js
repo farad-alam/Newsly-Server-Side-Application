@@ -85,6 +85,7 @@ userRouter.put("/:id", async (req, res) => {
 
     sendResponse(res, 200, true, "User updated successfully", updatedUser);
   } catch (error) {
+    console.log("----------------------------------------",error);
     sendResponse(res, 500, false, "Error updating user", error.message);
   }
 });

@@ -9,42 +9,32 @@ const sendResponse = (res, status, success, message, data = null) => {
   res.status(status).json({ success, message, data });
 };
 
-// GET all articles (optionally populate publisher and author)
-// articleRouter.get("/", async (req, res) => {
-//   try {
-//     const articles = await Article.find()
-//       .populate("publisher", "name logo")
-//       .populate("author", "name email photo role")
-//       .sort({ createdAt: -1 });
 
-//     sendResponse(res, 200, true, "Articles fetched successfully", articles);
-//   } catch (error) {
-//     sendResponse(res, 500, false, "Error fetching articles", error.message);
-//   }
-// });
 
-// ✅ GET all articles with optional filters
+//  GET approve articles with optional filters
 articleRouter.get("/", async (req, res) => {
   try {
     const { publisher, tag, search } = req.query;
+    // console.log("Query here",req.query);
 
     // Build dynamic filter
     const filter = {
       status: "approved",
     };
 
-    if (publisher && !publisher === "All") {
+    if (publisher && publisher !== "All") {
       filter.publisher = publisher;
     }
 
     if (tag) {
-      filter.tags = { $in: [tag] };
+      filter.tags = { $in: tag.split(",") };
     }
 
     if (search) {
       filter.title = { $regex: search, $options: "i" }; // case-insensitive
     }
-
+   
+    // console.log("filter here",filter);
     const articles = await Article.find(filter)
       .populate("publisher", "name logo")
       .populate("author", "name email photo")
@@ -55,6 +45,24 @@ articleRouter.get("/", async (req, res) => {
     sendResponse(res, 500, false, "Error fetching articles", error.message);
   }
 });
+
+
+// Get all Articles
+articleRouter.get("/all", async (req, res) => {
+  try {
+
+    // console.log("filter here",filter);
+    const articles = await Article.find()
+      .populate("publisher", "name logo")
+      .populate("author", "name email photo")
+      .sort({ createdAt: -1 });
+
+    sendResponse(res, 200, true, "Articles fetched successfully", articles);
+  } catch (error) {
+    sendResponse(res, 500, false, "Error fetching articles", error.message);
+  }
+});
+
 
 // GET article by ID
 articleRouter.get("/:id" , async (req, res) => {

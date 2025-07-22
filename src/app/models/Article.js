@@ -30,11 +30,11 @@ const articleSchema = new mongoose.Schema(
     },
     publishedDate: {
       type: Date,
-      default : Date.now,
+      default: Date.now,
     },
     readTime: {
       type: String,
-      default : 12,
+      default: 12,
     },
     viewCount: {
       type: Number,
@@ -48,6 +48,9 @@ const articleSchema = new mongoose.Schema(
       type: String,
       enum: ["pending", "approved", "rejected"],
       default: "pending",
+    },
+    declineReson: {
+      type: String,
     },
   },
   { timestamps: true }
