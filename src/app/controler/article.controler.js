@@ -10,12 +10,10 @@ const sendResponse = (res, status, success, message, data = null) => {
 };
 
 
-
 //  GET approve articles with optional filters
 articleRouter.get("/", async (req, res) => {
   try {
     const { publisher, tag, search } = req.query;
-    // console.log("Query here",req.query);
 
     // Build dynamic filter
     const filter = {
@@ -50,8 +48,6 @@ articleRouter.get("/", async (req, res) => {
 // Get all Articles
 articleRouter.get("/all", async (req, res) => {
   try {
-
-    // console.log("filter here",filter);
     const articles = await Article.find()
       .populate("publisher", "name logo")
       .populate("author", "name email photo")
