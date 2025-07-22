@@ -3,7 +3,8 @@ const Publisher = require("../models/Publisher");
 
 const publisherRouter = express.Router();
 
-// Helper for standard responses
+// responses structure
+
 const sendResponse = (res, status, success, message, data = null) => {
   res.status(status).json({
     success,
