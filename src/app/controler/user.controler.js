@@ -94,7 +94,7 @@ userRouter.put("/:id", async (req, res) => {
 userRouter.put("/premium/:id", async (req, res) => {
   try {
     const updates = req.body;
-    // const { premiumStatus, premiumTaken } = req.body;
+    
     const updatedUser = await User.findByIdAndUpdate(req.params.id, updates, {
       new: true,
     });
