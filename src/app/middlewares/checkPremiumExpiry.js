@@ -1,5 +1,3 @@
-
-
 const User = require("../models/User");
 
 const checkPremiumExpiry = async (req, res, next) => {
@@ -17,7 +15,7 @@ const checkPremiumExpiry = async (req, res, next) => {
       console.log(`User ${user.email}'s premium expired during API call`);
     }
 
-    req.user = user; // Attach updated user to request
+    req.user = user; 
     next();
   } catch (error) {
     console.error("Premium check error:", error);
