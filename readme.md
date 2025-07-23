@@ -4,8 +4,8 @@ A robust and scalable REST API backend for the Newsly Pro news aggregation platf
 
 ## 🌐 Live API
 
-**Base URL:** [https://your-api-url.com](https://your-api-url.com)  
-**API Documentation:** [https://your-api-url.com/docs](https://your-api-url.com/docs)
+**Base URL:** [https://news-paper-server-six.vercel.app/](https://news-paper-server-six.vercel.app/)  
+<!-- **API Documentation:** [https://your-api-url.com/docs](https://your-api-url.com/docs) -->
 
 ## 🔑 Admin Credentials
 
